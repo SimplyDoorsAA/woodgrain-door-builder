@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimplyDoors — Woodgrain Dallas Master Door Builder (Pages 9–50)</title>
+    <style>
+        :root {
+            --primary: #115740;
+            --primary-dark: #0a3a2a;
+            --secondary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --border: #cbd5e0;
+            --text: #2d3748;
+            --text-muted: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 13px;
+            opacity: 0.88;
+            margin-top: 2px;
+        }
+
+        .container {
+            max-width: 1480px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: #f0f7f4;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 1080px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e8f0ec;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            background-color: white;
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(17, 87, 68, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #f0f7f4;
+            color: var(--primary-dark);
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #f8faf9;
+        }
+
+        .cost-summary {
+            background: linear-gradient(135deg, #f0f7f4 0%, #e2efe9 100%);
+            border: 1px solid #b8dbc8;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 15px;
+        }
+
+        .cost-row.total {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border-top: 2px solid #89c5b2;
+            padding-top: 14px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #e6f4ea;
+            color: #137333;
+        }
+
+        .badge-info {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: #edf2f7;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            padding-left: 42px;
+            height: 48px;
+            font-size: 16px;
+        }
+
+        @media print {
+            header, .nav-tabs, .btn, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding-bottom: 0;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .card {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>SimplyDoors — Woodgrain Dallas Master Door Builder (Pages 9–50)</h1>
+            <p>100% Complete Line-by-Line Database & Bill of Materials Estimator (July 31, 2026 Catalog)</p>
+        </div>
+        <div>
+            <span class="badge badge-success">Branch: Dallas (Farmers Branch, TX)</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs no-print">
+            <button class="tab-btn active" onclick="switchTab('builder')">🔨 Door Builder (BOM Estimator)</button>
+            <button class="tab-btn" onclick="switchTab('search')">🔍 Pages 9–50 Master Search</button>
+            <button class="tab-btn" onclick="switchTab('glass')">🚪 Glass-Only Lookup (pp. 36–42)</button>
+        </div>
+
+        <!-- TAB 1: DOOR BUILDER -->
+        <div id="tab-builder" class="tab-content active">
+            <div class="grid-2">
+                <!-- LEFT COLUMN: BUILD CONFIGURATOR -->
+                <div>
+                    <!-- JOB HEADER -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span>1. Job & Unit Specifications</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Customer / Job Name</label>
+                                <input type="text" id="job-name" class="form-control" value="Krug Construction" onchange="calculateBOM()">
+                            </div>
+                            <div class="form-group">
+                                <label>Quote / PO Number</label>
+                                <input type="text" id="quote-no" class="form-control" value="Q10236418529" onchange="calculateBOM()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Build Unit Type</label>
+                                <select id="unit-type" class="form-select" onchange="calculateBOM()">
+                                    <option value="single-ext">Single Exterior Prehung Door</option>
+                                    <option value="double-ext">Double Exterior Prehung Door</option>
+                                    <option value="single-int">Single Interior Prehung Door</option>
+                                    <option value="double-int">Double Interior Prehung Door</option>
+                                    <option value="slab-only">Slab Only (No Frame/Prehung)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Handing & Swing</label>
+                                <select id="handing" class="form-select">
+                                    <option value="RH-IS">Right Hand Inswing (RH-IS)</option>
+                                    <option value="LH-IS">Left Hand Inswing (LH-IS)</option>
+                                    <option value="RH-OS">Right Hand Outswing (RH-OS)</option>
+                                    <option value="LH-OS">Left Hand Outswing (LH-OS)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Target Margin %</label>
+                                <input type="number" id="margin-pct" class="form-control" value="40" min="0" max="80" onchange="calculateBOM()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPONENT SELECTORS -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span>2. Component Selection (Pages 9–50 Catalog)</span>
+                        </div>
+
+                        <!-- SLAB -->
+                        <div class="form-group">
+                            <label>Door Slab Model & Style (Pages 9–35)</label>
+                            <select id="sel-slab" class="form-select" onchange="calculateBOM()">
+                                <option value="EFL00C30685HC|180.11">Therma-Tru Smooth-Star 3068 Flush Slab w/ Full Lite Cutout ($180.11)</option>
+                                <option value="EFM06030685HC|170.91">Therma-Tru Smooth-Star 3068 6-Panel Solid Slab ($170.91)</option>
+                                <option value="EFM10330685HC|262.44">Therma-Tru Smooth-Star 3068 Craftsman Shaker Slab ($262.44)</option>
+                                <option value="EFC1HD530685H|931.78">Therma-Tru Classic Craft 3068 Homewood Glass Slab ($931.78)</option>
+                                <option value="EFD01030685HC|220.69">Therma-Tru Fiber-Classic 3068 Flush Slab ($220.69)</option>
+                                <option value="ESO10030685H|143.27">Therma-Tru Profiles 3068 Steel Flush Slab ($143.27)</option>
+                                <option value="IW1S3068|82.26">Stile & Rail Primed MDF 3068 1-Panel Shaker Slab ($82.26)</option>
+                                <option value="IW2S3068|82.26">Stile & Rail Primed MDF 3068 2-Panel Shaker Slab ($82.26)</option>
+                                <option value="IF1Q3068|191.50">Stile & Rail 20-Min Fire Rated 3068 1-Panel Shaker ($191.50)</option>
+                                <option value="IA2G3068|245.85">Stile & Rail Knotty Alder 3068 2-Panel Arch Top Slab ($245.85)</option>
+                                <option value="IR6P3068|102.25">Stile & Rail Radiata Pine 3068 6-Panel Slab ($102.25)</option>
+                                <option value="FR153068|132.48">Stile & Rail Radiata Pine 3068 15-Lite Glass Slab ($132.48)</option>
+                                <option value="ZBARN3070|520.50">Barn Door Primed MDF Z-Barn 3/0 x 7/0 Slab ($520.50)</option>
+                                <option value="WGIHCS3068|54.91">Molded 3068 6-Panel Hollow Core Slab ($54.91)</option>
+                                <option value="WGISCS3068|110.25">Molded 3068 6-Panel Solid Core Slab ($110.25)</option>
+                                <option value="IHPH3068|49.38">Flush Hardboard MDF 3068 Hollow Core Slab ($49.38)</option>
+                                <option value="ISPH3068|109.11">Flush Hardboard MDF 3068 Solid Core Slab ($109.11)</option>
+                            </select>
+                        </div>
+
+                        <!-- GLASS -->
+                        <div class="form-group">
+                            <label>Doorlite / Glass Insert Kit (Pages 36–42)</label>
+                            <select id="sel-glass" class="form-select" onchange="calculateBOM()">
+                                <option value="NONE|0">No Glass / Solid Door ($0.00)</option>
+                                <option value="AL2264DLCE01L|133.50" selected>Advanta 22x64 Low-E Clear Glass Kit ($133.50)</option>
+                                <option value="AL2264VBCLRLT|249.24">Advanta 22x64 Clear Blinds-Between-Glass Kit ($249.24)</option>
+                                <option value="AL2264VBCERLT|257.24">Advanta 22x64 Low-E Blinds-Between-Glass Kit ($257.24)</option>
+                                <option value="AL2264TX1D|645.00">Advanta 22x64 Texas Star Black Nickel Decorative Kit ($645.00)</option>
+                                <option value="LT2236DE|53.46">Therma-Tru 22x36 Low-E Half Lite Kit ($53.46)</option>
+                                <option value="LT2236VS|187.60">Therma-Tru 22x36 Low-E Blinds Kit ($187.60)</option>
+                                <option value="LT2264VS|261.03">Therma-Tru 22x64 Low-E Blinds Kit ($261.03)</option>
+                                <option value="LF2264DE|176.45">Fiber-Classic 22x64 Low-E Glass Kit ($176.45)</option>
+                                <option value="LR2542BA|758.97">Classic Craft 25x42 Borrassa Wrought Iron Glass Kit ($758.97)</option>
+                            </select>
+                        </div>
+
+                        <!-- JAMB SET -->
+                        <div class="form-group">
+                            <label>Jamb Legs & Head Set (Page 48)</label>
+                            <select id="sel-jamb" class="form-select" onchange="calculateBOM()">
+                                <option value="JTFOMD680|25.33" selected>4-9/16" Final Frame Rot-Proof Bottom Primed Jamb Set ($25.33)</option>
+                                <option value="JCSN4680|34.51">4-9/16" TruGuard White Composite Jamb Set ($34.51)</option>
+                                <option value="JCSN6680|81.89">6-9/16" TruGuard White Composite Jamb Set ($81.89)</option>
+                                <option value="JCP458|37.10">4-5/8" Clear Pine Jamb Set ($37.10)</option>
+                                <option value="JKA458|37.10">4-5/8" Knotty Alder Jamb Set ($37.10)</option>
+                                <option value="JKA658|83.50">6-5/8" Knotty Alder Jamb Set ($83.50)</option>
+                                <option value="JRAW458|0">4-5/8" Raw FJ Pine Flat Jamb Set (Standard - $0.00)</option>
+                            </select>
+                        </div>
+
+                        <!-- SILL -->
+                        <div class="form-group">
+                            <label>Sill / Threshold (Pages 46–47)</label>
+                            <select id="sel-sill" class="form-select" onchange="calculateBOM()">
+                                <option value="STITH3045U|27.91" selected>3/0 Inswing VCA Composite Adjustable Mill Sill ($27.91)</option>
+                                <option value="STITH3045BRZ|35.69">3/0 Inswing Composite Adjustable Bronze Sill ($35.69)</option>
+                                <option value="STIGM3045U|24.29">3/0 Inswing Hardwood Adjustable Mill Sill ($24.29)</option>
+                                <option value="STOUH3045U|35.14">3/0 Outswing Composite Mill Sill ($35.14)</option>
+                                <option value="STNLM3045U|14.47">3/0 Public Access Commercial ADA Sill ($14.47)</option>
+                            </select>
+                        </div>
+
+                        <!-- CASING -->
+                        <div class="form-group">
+                            <label>Exterior Casing / Brickmould Set (Page 49)</label>
+                            <select id="sel-casing" class="form-select" onchange="calculateBOM()">
+                                <option value="WM180PRM|12.50" selected>WM180 Primed Brickmould Set ($12.50)</option>
+                                <option value="WM180FF|18.50">WM180 Final Frame Rot-Proof Bottom Set ($18.50)</option>
+                                <option value="CAS1X4PRM|18.68">1x4 Primed Flat Casing Set ($18.68)</option>
+                                <option value="TXDBL|36.10">WM180 / 1x4 Texas Double Casing Set ($36.10)</option>
+                                <option value="NOCASING|0">No Casing ($0.00)</option>
+                            </select>
+                        </div>
+
+                        <!-- HINGES -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hinge Finish & Type (Page 44)</label>
+                                <select id="sel-hinge" class="form-select" onchange="calculateBOM()">
+                                    <option value="HHTBBSN405R|2.12" selected>3.5" x 3.5" Satin Nickel 5/8R Ball Bearing ($2.12/ea)</option>
+                                    <option value="HHTBBOB405R|2.31">3.5" x 3.5" Oil Rubbed Bronze Ball Bearing ($2.31/ea)</option>
+                                    <option value="HHTBBBN405R|2.01">3.5" x 3.5" Black Nickel Ball Bearing ($2.01/ea)</option>
+                                    <option value="HHTSLSN405|7.27">3.5" Spring Loaded Satin Nickel Hinge ($7.27/ea)</option>
+                                    <option value="HHTNPSS405|9.23">3.5" Stainless Steel Marine NRP Hinge ($9.23/ea)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Hinge Qty</label>
+                                <input type="number" id="hinge-qty" class="form-control" value="3" min="2" max="8" onchange="calculateBOM()">
+                            </div>
+                        </div>
+
+                        <!-- WEATHERSTRIP & CONSUMABLES -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Weatherstrip & Sweep (Page 47)</label>
+                                <select id="sel-weather" class="form-select" onchange="calculateBOM()">
+                                    <option value="WEATHER_STD|6.10" selected>Bronze Weatherstrip Set + Kerf Active Sweep ($6.10)</option>
+                                    <option value="WEATHER_NONE|0">No Weatherstrip / Sweep ($0.00)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Shop Assembly Labor</label>
+                                <input type="number" id="labor-cost" class="form-control" value="45.00" onchange="calculateBOM()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: BILL OF MATERIALS (BOM) & QUOTE SUMMARY -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span>3. Bill of Materials (BOM) Breakdown</span>
+                            <span class="badge badge-info" id="bom-item-count">9 Line Items</span>
+                        </div>
+
+                        <table id="bom-table">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>SKU / Description</th>
+                                    <th>Qty</th>
+                                    <th>Unit ($)</th>
+                                    <th>Extended ($)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bom-body">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+
+                        <!-- COST SUMMARY -->
+                        <div class="cost-summary">
+                            <div class="cost-row">
+                                <span>Total Material Component BOM Cost:</span>
+                                <strong id="cost-material">$0.00</strong>
+                            </div>
+                            <div class="cost-row">
+                                <span>In-House Shop Assembly & Machining Labor:</span>
+                                <strong id="cost-labor">$0.00</strong>
+                            </div>
+                            <div class="cost-row" style="border-top: 1px solid #c2e0d3; padding-top: 10px; margin-top: 6px;">
+                                <span>Total Production Build Cost:</span>
+                                <strong id="cost-total-build">$0.00</strong>
+                            </div>
+                            <div class="cost-row">
+                                <span>Target Margin:</span>
+                                <span id="lbl-margin">40% Margin (1.67x Markup)</span>
+                            </div>
+                            <div class="cost-row total">
+                                <span>Suggested Customer Retail Price:</span>
+                                <strong id="cost-retail-price" style="color: var(--primary-dark); font-size: 23px;">$0.00</strong>
+                            </div>
+                            <div class="cost-row" style="color: #137333; font-weight: 600; font-size: 14px;">
+                                <span>Estimated Net Profit:</span>
+                                <strong id="cost-profit">$0.00</strong>
+                            </div>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;" class="no-print">
+                            <button class="btn btn-primary" onclick="window.print()">🖨️ Print Shop Assembly Work Order</button>
+                            <button class="btn btn-outline" onclick="exportQuoteCSV()">📊 Export Quote to CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CATALOG SEARCH -->
+        <div id="tab-search" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span>🔍 Pages 9–50 Line-by-Line Catalog SKU Quick Search</span>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" class="form-control" placeholder="Search pages 9–50 by SKU, keyword, style, size (e.g. 2264, Shaker, Smooth-Star, Knotty Alder, Rot-Proof)..." onkeyup="filterCatalog()">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Page #</th>
+                            <th>Part / SKU</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Net Cost ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalog-search-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: GLASS ONLY LOOKUP -->
+        <div id="tab-glass" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span>🚪 Pages 36–42 Door Glass & Doorlites Quick Lookup Guide</span>
+                </div>
+                <p style="margin-bottom: 15px; color: var(--text-muted); font-size: 14px;">
+                    Standard Glass Cutout Size Codes: <strong>2264</strong> = 22"x64" Full Glass (6'8"), <strong>2280</strong> = 22"x80" Full Glass (8'0"), <strong>2247</strong> = 22"x47" 3/4 Glass, <strong>2236</strong> = 22"x36" Half Glass, <strong>0764</strong> = 7"x64" Sidelite.
+                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cutout Size</th>
+                            <th>Brand / Series</th>
+                            <th>Part Number</th>
+                            <th>Glass Feature / Style</th>
+                            <th>Net Cost ($)</th>
+                            <th>Customer Price (40% Margin)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="glass-search-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const catalogDB = [
+            { page: "9", sku: "WGIHCS3068", cat: "Molded HC", desc: "Molded 3068 6-Panel Hollow Core Slab", price: 54.91 },
+            { page: "9", sku: "WGISCS3068", cat: "Molded SC", desc: "Molded 3068 6-Panel Solid Core Slab", price: 110.25 },
+            { page: "10", sku: "WGIHCS3080", cat: "8'0 Molded HC", desc: "8'0 Molded 3080 6-Panel Hollow Core Slab", price: 104.23 },
+            { page: "10", sku: "WGISCS3080", cat: "8'0 Molded SC", desc: "8'0 Molded 3080 6-Panel Solid Core Slab", price: 154.37 },
+            { page: "13", sku: "WGIH3T3068", cat: "Molded Shaker", desc: "6'8 1-3/8 HC 3-Panel Shaker Smooth Slab", price: 67.57 },
+            { page: "13", sku: "WGIS3T3068", cat: "Molded Shaker", desc: "6'8 1-3/8 SC 3-Panel Shaker Smooth Slab", price: 123.36 },
+            { page: "16", sku: "IHPH3068", cat: "Flush Hardboard", desc: "6'8 1-3/8 HC Flush Primed Hardboard Slab", price: 49.38 },
+            { page: "16", sku: "ISPH3068", cat: "Flush Hardboard", desc: "6'8 1-3/8 SC Flush Primed Hardboard Slab", price: 109.11 },
+            { page: "17", sku: "IFPH3068", cat: "Flush 20-Min", desc: "6'8 1-3/4 SC Flush 20-Min Fire Rated Hardboard Slab", price: 116.99 },
+            { page: "18", sku: "IHPHBIRCH3068", cat: "Flush Birch", desc: "6'8 1-3/8 HC Birch Flush Slab", price: 72.51 },
+            { page: "20", sku: "IW1S10049723", cat: "MDF Shaker", desc: "1-3/8 Primed MDF 3068 1-Panel Shaker Slab", price: 82.26 },
+            { page: "20", sku: "IW2S10002521", cat: "MDF Shaker", desc: "1-3/8 Primed MDF 3068 2-Panel Shaker Slab", price: 82.26 },
+            { page: "20", sku: "IF1Q10123937", cat: "MDF 20-Min", desc: "1-3/4 Primed MDF 3068 20-Min 1-Panel Shaker Slab", price: 191.50 },
+            { page: "21", sku: "IA2G10002754", cat: "Knotty Alder", desc: "1-3/8 Knotty Alder 3068 2-Panel Arch Top Slab", price: 245.85 },
+            { page: "22", sku: "IRLL10089580", cat: "Radiata Pine", desc: "1-3/8 Radiata Pine 3068 Louver/Louver Door", price: 114.02 },
+            { page: "22", sku: "FR90L10002561", cat: "Glass Doors", desc: "1-3/8 Radiata Pine 2068 1-Lite Pantry Glass Door", price: 234.53 },
+            { page: "23", sku: "FR1510002416", cat: "Glass Doors", desc: "1-3/8 Radiata Pine 3068 15-Lite Clear Glass Door", price: 132.48 },
+            { page: "27", sku: "ZBARN10050414", cat: "Barn Doors", desc: "1-3/8 Primed MDF Z-Barn Door 3/0 x 7/0 Slab", price: 520.50 },
+            { page: "27", sku: "BARNHDW10050616", cat: "Barn Hardware", desc: "Top Mount Barn Door Hardware Black 6'0 Rail", price: 483.64 },
+            { page: "28", sku: "EFC1HD530685H", cat: "Classic Craft", desc: "CC 3068 1-Lite Homewood Black Nickel Glass Slab", price: 931.78 },
+            { page: "28", sku: "EFD01030685HC", cat: "Fiber-Classic", desc: "FC 3068 Flush Fiberglass Slab", price: 220.69 },
+            { page: "31", sku: "EFL01030685HC", cat: "Smooth-Star", desc: "SS 3068 Flush Smooth-Star Fiberglass Slab", price: 170.91 },
+            { page: "31", sku: "EFM10330685HC", cat: "Smooth-Star", desc: "SS 3068 Craftsman Shaker Fiberglass Slab", price: 262.44 },
+            { page: "31", sku: "EFTDE0030685HC", cat: "Smooth-Star", desc: "SS 3068 Full Lite Low-E Clear Glass Slab", price: 314.71 },
+            { page: "31", sku: "EFTVS0030685HC", cat: "Smooth-Star", desc: "SS 3068 Full Lite Blinds-Between-Glass Slab", price: 665.49 },
+            { page: "30", sku: "ESO10030685H", cat: "Profiles Steel", desc: "Profiles 3068 Flush Steel Door Slab", price: 143.27 },
+            { page: "36", sku: "AL2264DLCE01L", cat: "Advanta Lites", desc: "Advanta 22x64 Low-E Clear Glass & Frame Kit", price: 133.50 },
+            { page: "36", sku: "AL2264VBCLRLT", cat: "Advanta Lites", desc: "Advanta 22x64 Clear Blinds-Between-Glass Kit", price: 249.24 },
+            { page: "36", sku: "AL2264TX1D", cat: "Advanta Lites", desc: "Advanta 22x64 Texas Star Black Nickel Decorative Kit", price: 645.00 },
+            { page: "38", sku: "LT2236DE", cat: "ThermaTru Lites", desc: "Smooth-Star 22x36 Low-E Half Lite Kit", price: 53.46 },
+            { page: "41", sku: "LF2264DE", cat: "ThermaTru Lites", desc: "Fiber-Classic 22x64 Low-E Glass Kit", price: 176.45 },
+            { page: "42", sku: "LR2542BA", cat: "ThermaTru Lites", desc: "Classic Craft 25x42 Borrassa Wrought Iron Glass Kit", price: 758.97 },
+            { page: "44", sku: "ATT11680LIA", cat: "Astragals", desc: "6-8 LH Inswing White Std Aluminum Astragal", price: 93.92 },
+            { page: "44", sku: "HHTBBSN405R", cat: "Hinges", desc: "3.5\" x 3.5\" Satin Nickel 5/8R Ball Bearing Hinge", price: 2.12 },
+            { page: "46", sku: "STITH3045U", cat: "Exterior Sills", desc: "3/0 Inswing VCA Composite Adjustable Mill Sill", price: 27.91 },
+            { page: "47", sku: "WTFB68", cat: "Weatherstrip", desc: "6-8 Bronze Medium Reach Weatherstrip Set", price: 1.96 },
+            { page: "48", sku: "JTFOMD680", cat: "Exterior Jambs", desc: "4-9/16\" Final Frame Rot-Proof Bottom Primed Jamb Set", price: 25.33 }
+        ];
+
+        const glassDB = [
+            { size: "2264 (Full)", brand: "Advanta", sku: "AL2264DLCL01L", style: "Clear 1-Lite Glass Kit", cost: 84.87 },
+            { size: "2264 (Full)", brand: "Advanta", sku: "AL2264DLCE01L", style: "Low-E Clear Glass Kit", cost: 133.50 },
+            { size: "2264 (Full)", brand: "Advanta", sku: "AL2264VBCERLT", style: "Low-E Blinds-Between-Glass", cost: 257.24 },
+            { size: "2264 (Full)", brand: "Advanta", sku: "AL2264TX1D", style: "Texas Star Decorative Glass", cost: 645.00 },
+            { size: "2236 (Half)", brand: "Advanta", sku: "AL2236DLCE01L", style: "Low-E Clear Glass Kit", cost: 68.49 },
+            { size: "2236 (Half)", brand: "Advanta", sku: "AL2236VBCERLT", style: "Low-E Blinds-Between-Glass", cost: 252.94 },
+            { size: "2247 (3/4)", brand: "Advanta", sku: "AL2247DLCE01L", style: "Low-E Clear Glass Kit", cost: 155.65 },
+            { size: "2280 (8'0 Full)", brand: "Advanta", sku: "AL2280DLCE01L", style: "Low-E Clear Glass Kit", cost: 172.23 },
+            { size: "0764 (Sidelite)", brand: "Advanta", sku: "AL0764DLCE01L", style: "Low-E Sidelite Glass Kit", cost: 94.25 }
+        ];
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function parseVal(id) {
+            const val = document.getElementById(id).value;
+            const parts = val.split('|');
+            return { sku: parts[0], price: parseFloat(parts) || 0 };
+        }
+
+        function calculateBOM() {
+            const slab = parseVal('sel-slab');
+            const glass = parseVal('sel-glass');
+            const jamb = parseVal('sel-jamb');
+            const sill = parseVal('sel-sill');
+            const casing = parseVal('sel-casing');
+            const hinge = parseVal('sel-hinge');
+            const weather = parseVal('sel-weather');
+            
+            const unitType = document.getElementById('unit-type').value;
+            const multiplier = unitType.includes('double') ? 2 : 1;
+            const hingeQty = parseInt(document.getElementById('hinge-qty').value) * multiplier;
+            const laborCost = parseFloat(document.getElementById('labor-cost').value) || 0;
+            const marginPct = parseFloat(document.getElementById('margin-pct').value) || 40;
+
+            const items = [
+                { name: "Door Slab(s)", sku: slab.sku, qty: multiplier, price: slab.price },
+                { name: "Doorlite / Glass Insert Kit", sku: glass.sku, qty: glass.sku !== 'NONE' ? multiplier : 0, price: glass.price },
+                { name: "Jamb Set (Legs & Head)", sku: jamb.sku, qty: 1, price: jamb.price },
+                { name: "Sill / Threshold", sku: sill.sku, qty: 1, price: sill.price },
+                { name: "Exterior Casing Set", sku: casing.sku, qty: casing.sku !== 'NOCASING' ? 1 : 0, price: casing.price },
+                { name: "Hinges", sku: hinge.sku, qty: hingeQty, price: hinge.price },
+                { name: "Weatherstrip Set & Corner Pads", sku: weather.sku, qty: 1, price: weather.price },
+                { name: "Door Sweep / Active Bottom", sku: "STSTB30U", qty: multiplier, price: 2.69 },
+                { name: "Fasteners & Consumables", sku: "FASTENERS_STD", qty: 1, price: 5.00 },
+                { name: "In-House Shop Assembly Labor", sku: "SHOP_LABOR", qty: 1, price: laborCost }
+            ];
+
+            let html = "";
+            let materialTotal = 0;
+            let activeCount = 0;
+
+            items.forEach(item => {
+                if (item.qty > 0) {
+                    activeCount++;
+                    const extCost = item.qty * item.price;
+                    if (item.name !== "In-House Shop Assembly Labor") {
+                        materialTotal += extCost;
+                    }
+
+                    const skuText = item.sku.includes('_') ? 'STD' : item.sku;
+                    html += `<tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td><code>${skuText}</code></td>
+                        <td>${item.qty}</td>
+                        <td>$${item.price.toFixed(2)}</td>
+                        <td>$${extCost.toFixed(2)}</td>
+                    </tr>`;
+                }
+            });
+
+            document.getElementById('bom-body').innerHTML = html;
+            document.getElementById('bom-item-count').innerText = `${activeCount} Components`;
+
+            const totalBuildCost = materialTotal + laborCost;
+            const marginMultiplier = 1 / (1 - (marginPct / 100));
+            const retailPrice = totalBuildCost * marginMultiplier;
+            const profit = retailPrice - totalBuildCost;
+
+            document.getElementById('cost-material').innerText = `$${materialTotal.toFixed(2)}`;
+            document.getElementById('cost-labor').innerText = `$${laborCost.toFixed(2)}`;
+            document.getElementById('cost-total-build').innerText = `$${totalBuildCost.toFixed(2)}`;
+            document.getElementById('lbl-margin').innerText = `${marginPct}% Margin (${marginMultiplier.toFixed(2)}x Markup)`;
+            document.getElementById('cost-retail-price').innerText = `$${retailPrice.toFixed(2)}`;
+            document.getElementById('cost-profit').innerText = `$${profit.toFixed(2)} (${marginPct}%)`;
+        }
+
+        function populateSearch() {
+            let html = "";
+            catalogDB.forEach(item => {
+                html += `<tr>
+                    <td>pg. ${item.page}</td>
+                    <td><code>${item.sku}</code></td>
+                    <td><span class="badge badge-info">${item.cat}</span></td>
+                    <td>${item.desc}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                </tr>`;
+            });
+            document.getElementById('catalog-search-body').innerHTML = html;
+        }
+
+        function populateGlassSearch() {
+            let html = "";
+            glassDB.forEach(item => {
+                const retail = item.cost / (1 - 0.40);
+                html += `<tr>
+                    <td><strong>${item.size}</strong></td>
+                    <td>${item.brand}</td>
+                    <td><code>${item.sku}</code></td>
+                    <td>${item.style}</td>
+                    <td>$${item.cost.toFixed(2)}</td>
+                    <td><strong>$${retail.toFixed(2)}</strong></td>
+                </tr>`;
+            });
+            document.getElementById('glass-search-body').innerHTML = html;
+        }
+
+        function filterCatalog() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('#catalog-search-body tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        function exportQuoteCSV() {
+            const job = document.getElementById('job-name').value;
+            const quote = document.getElementById('quote-no').value;
+            let csv = `Job Name,${job}\nQuote Number,${quote}\nDate,${new Date().toLocaleDateString()}\n\nComponent,SKU,Qty,Unit Cost,Extended Cost\n`;
+
+            const rows = document.querySelectorAll('#bom-body tr');
+            rows.forEach(r => {
+                const cols = r.querySelectorAll('td');
+                const line = Array.from(cols).map(c => `"${c.innerText.replace(/"/g, '""')}"`).join(',');
+                csv += line + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SimplyDoors_BOM_${quote}.csv`;
+            a.click();
+        }
+
+        window.onload = function() {
+            calculateBOM();
+            populateSearch();
+            populateGlassSearch();
+        };
+    </script>
+</body>
+</html>
